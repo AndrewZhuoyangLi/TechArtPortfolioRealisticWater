@@ -10,21 +10,17 @@ public class SetInteractiveShaderEffects : MonoBehaviour {
     [SerializeField]
     Camera orthoCam;
 
-    Renderer _renderer;
-    MaterialPropertyBlock _mpb;
+    [SerializeField]
+    Material waterMaterial;
     void Awake() {
-        _renderer = GetComponent<Renderer>();
-        _mpb = GetComponent<MaterialPropertyBlock>();
     }
 
     private void Update() {
         transform.position = new Vector3(target.transform.position.x, transform.position.y, target.transform.position.z);
         
-        _renderer.GetPropertyBlock(_mpb);
-        _mpb.SetTexture("_GlobalEffectRT", rt);
-        _mpb.SetFloat("_OrthographicCamSize", orthoCam.orthographicSize);
-        _mpb.SetVector("_Position", transform.position);
-        _renderer.SetPropertyBlock(_mpb);
+        waterMaterial.SetVector("_Position", transform.position);
+        waterMaterial.SetTexture("GlobalEffectRT", rt);
+        waterMaterial.SetFloat("_OrthographicCamSize", orthoCam.orthographicSize);
     }
 
 
